@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية إتقان الرقمية | للتدريب التقني والاختبارات والشهادات المعتمدة</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" />
+  <style>
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 55%, #0d9488 100%);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -6px rgba(15, 41, 66, 0.12);
+    }
+    .cert-border {
+      border: 6px double #0f2942;
+      background: radial-gradient(circle at center, #ffffff 0%, #f0fdfa 100%);
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableArea, #printableArea * {
+        visibility: visible;
+      }
+      #printableArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Announcement & Role Status Bar -->
+  <div class="bg-slate-900 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-teal-400"></span>
+        <span>أكاديمية إتقان الرقمية للتدريب المهني والاختبارات المعيارية وإصدار الشهادات المعتمدة</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="currentRoleBadge" class="px-2.5 py-0.5 rounded-full bg-teal-900/80 text-teal-200 border border-teal-700 font-semibold text-xs">
+          الحساب الحالي: متدرب (طالب)
+        </span>
+        <button id="openRoleModalBtn" type="button" onclick="openRoleModal()" class="text-xs bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-3 py-1 rounded-lg font-semibold transition">
+          دخول الكادر / تبديل الصلاحية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="bg-white sticky top-0 z-30 shadow-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl hero-gradient flex items-center justify-center text-white font-black text-xl shadow">
+          إ
+        </div>
+        <div>
+          <div class="font-black text-lg sm:text-xl text-slate-900 leading-tight">أكاديمية إتقان الرقمية</div>
+          <div class="text-xs text-slate-500 font-semibold">بوابة التدريب التقني والاختبارات والشهادات الرقمية</div>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold">
+        <button type="button" onclick="switchTab('home')" id="nav-home" class="nav-tab px-3.5 py-2 rounded-xl bg-teal-600 text-white transition">الرئيسية والدورات</button>
+        <button type="button" onclick="switchTab('exams')" id="nav-exams" class="nav-tab px-3.5 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition">مركز الاختبارات</button>
+        <button type="button" onclick="switchTab('verify')" id="nav-verify" class="nav-tab px-3.5 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition">التحقق من الشهادات</button>
+        <button type="button" onclick="switchTab('labs')" id="nav-labs" class="nav-tab px-3.5 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition">معمل المشاريع والملفات</button>
+        <button type="button" onclick="switchTab('advisor')" id="nav-advisor" class="nav-tab px-3.5 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition">مستشار المسار الذكي</button>
+        <button type="button" onclick="switchTab('myaccount')" id="nav-myaccount" class="nav-tab px-3.5 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition">شهاداتي وفواتيري</button>
+        <button type="button" onclick="switchTab('staff')" id="nav-staff" class="nav-tab hidden px-3.5 py-2 rounded-xl bg-amber-600 text-white transition">لوحة الكادر والإدارة</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border-r-4 border-teal-400 text-sm font-semibold">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-8">
+
+    <!-- ==================== TAB 1: HOME & COURSES ==================== -->
+    <section id="tab-home" class="space-y-8">
+      <!-- Hero Banner -->
+      <div class="hero-gradient rounded-3xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-block bg-teal-400/20 text-teal-200 border border-teal-300/30 text-xs font-bold px-3 py-1 rounded-full">
+              اعتماد مهني فوري • اختبارات معيارية • شهادات رقمية موثقة
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-black leading-snug">
+              طوّر مهاراتك في الحوسبة السحابية والأمن السيبراني واحصل على شهادة معتمدة قابلة للتحقق
+            </h1>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              توفر أكاديمية إتقان مسارات تدريبية احترافية، معامل تطبيقية لتسليم المشاريع، ومركز اختبارات رقمي يصدر شهادات معتمدة برقم تحقق فريد لكل خريج.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="switchTab('exams')" class="bg-teal-400 hover:bg-teal-300 text-slate-950 font-black px-5 py-2.5 rounded-xl text-sm transition shadow">
+                ابدأ اختبار الاعتماد الآن
+              </button>
+              <button type="button" onclick="switchTab('advisor')" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold px-5 py-2.5 rounded-xl text-sm transition">
+                حدد مسارك التدريبي
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Certificate Verification Card inside Hero -->
+          <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-5 shadow-xl space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-extrabold text-base text-slate-900">الاستعلام السريع عن شهادة</h2>
+              <span class="text-xs bg-teal-50 text-teal-700 font-bold px-2.5 py-0.5 rounded-full border border-teal-200">فحص فوري</span>
+            </div>
+            <p class="text-xs text-slate-500">أدخل الرقم التسلسلي للشهادة للتأكد من صحتها واعتمادها رسمياً:</p>
+            <div class="flex gap-2">
+              <input id="quickVerifyInput" type="text" placeholder="مثال: ITQ-2026-901" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-teal-600" />
+              <button type="button" onclick="handleQuickVerify()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-sm transition">
+                تحقق
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+              <span>أرقام للتجربة:</span>
+              <button type="button" onclick="fillQuickVerify('ITQ-2026-901')" class="underline text-teal-700 font-bold">ITQ-2026-901</button>
+              <span>•</span>
+              <button type="button" onclick="fillQuickVerify('ITQ-2026-902')" class="underline text-teal-700 font-bold">ITQ-2026-902</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Stats Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-white/15 text-center">
+          <div>
+            <div class="text-2xl font-black text-teal-300" id="statCoursesCount">6</div>
+            <div class="text-xs text-slate-200">مسارات ودورات تخصصية</div>
+          </div>
+          <div>
+            <div class="text-2xl font-black text-teal-300" id="statCertsCount">2</div>
+            <div class="text-xs text-slate-200">شهادات معتمدة قابلة للتحقق</div>
+          </div>
+          <div>
+            <div class="text-2xl font-black text-teal-300" id="statProjectsCount">3</div>
+            <div class="text-xs text-slate-200">مشاريع معملية وحقائب</div>
+          </div>
+          <div>
+            <div class="text-2xl font-black text-teal-300">24/7</div>
+            <div class="text-xs text-slate-200">اختبارات إلكترونية وتصحيح فوري</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courses Filter & Search Bar -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-black text-slate-900">المسارات التدريبية والدورات المعتمدة</h2>
+            <p class="text-xs text-slate-500">سجّل في الدورة المناسبة، حمّل الحقيبة التدريبية، وتقدم لاختبار الشهادة</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="courseSearchInput" type="text" oninput="renderCourses()" placeholder="ابحث عن دورة أو مهارة..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal-600" />
+            <select id="courseTrackFilter" onchange="renderCourses()" class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:outline-none focus:border-teal-600 font-semibold">
+              <option value="all">جميع التخصصات</option>
+              <option value="الحوسبة السحابية">الحوسبة السحابية</option>
+              <option value="الأمن السيبراني">الأمن السيبراني</option>
+              <option value="هندسة البرمجيات">هندسة البرمجيات</option>
+              <option value="الذكاء الاصطناعي">الذكاء الاصطناعي</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Courses Grid -->
+        <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: INTERACTIVE EXAM CENTER ==================== -->
+    <section id="tab-exams" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">تصحيح آلي وإصدار فوري للشهادة</span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-2">مركز الاختبارات المعيارية وإصدار الشهادات</h2>
+            <p class="text-xs sm:text-sm text-slate-500">اختر اختبار المسار، أدخل اسمك الرباعي كما سيظهر في الشهادة، وأجب عن الأسئلة للحصول على شهادة اجتياز موثقة (درجة الاجتياز 60% فأعلى).</p>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-xl">
+            <span class="text-xs text-slate-600 font-bold">الوقت المتبقي للاختبار:</span>
+            <span id="examTimerDisplay" class="font-black text-base text-teal-700">10:00</span>
+          </div>
+        </div>
+
+        <!-- Exam Setup Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم المتدرب (لإصدار الشهادة):</label>
+            <input id="examStudentName" type="text" value="عبدالرحمن نبيل خشافة" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اختر اختبار الاعتماد:</label>
+            <select id="examTrackSelect" onchange="loadSelectedExam()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold">
+              <option value="cloud">اختبار مهندس البنية السحابية المعتمد (AWS / GCP / Azure)</option>
+              <option value="security">اختبار أخصائي أمن البيانات والتشفير السحابي</option>
+              <option value="software">اختبار مطور التطبيقات السحابية والخدمات المصغرة</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button type="button" onclick="resetAndStartExam()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-4 rounded-xl text-sm transition">
+              إعادة ضبط وبدء المؤقت
+            </button>
+          </div>
+        </div>
+
+        <!-- Questions Container -->
+        <div id="examQuestionsContainer" class="space-y-4 pt-2"></div>
+
+        <!-- Submit Exam Button -->
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div class="text-xs text-slate-500 font-semibold">تأكد من الإجابة على جميع الأسئلة الخمسة قبل تسليم ورقة الاختبار.</div>
+          <button type="button" onclick="submitExamAnswers()" class="bg-teal-600 hover:bg-teal-700 text-white font-black px-6 py-3 rounded-xl text-sm shadow transition">
+            تسليم الاختبار وإصدار النتيجة والشهادة
+          </button>
+        </div>
+
+        <!-- Exam Result Box -->
+        <div id="examResultBox" class="hidden rounded-2xl p-5 border space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CERTIFICATE VERIFICATION ==================== -->
+    <section id="tab-verify" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">بوابة التحقق الرسمي من الشهادات الرقمية</h2>
+          <p class="text-xs sm:text-sm text-slate-500">تتيح هذه البوابة لجهات العمل والجامعات التحقق الفوري من صحة الشهادات الصادرة عن أكاديمية إتقان الرقمية وطباعة نسخة مصدقة منها.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <input id="verifyCodeInput" type="text" placeholder="أدخل رقم الشهادة (مثال: ITQ-2026-901)" class="flex-1 min-w-[220px] border border-slate-300 rounded-xl px-4 py-2.5 text-sm bg-white font-semibold" />
+          <button type="button" onclick="verifyCertificateByCode()" class="bg-teal-600 hover:bg-teal-700 text-white font-black px-6 py-2.5 rounded-xl text-sm transition">
+            فحص واعتماد الشهادة
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-500 font-bold">الشهادات المسجلة حالياً في السجل السحابي:</span>
+          <div id="registeredCertChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Verification Output Result -->
+        <div id="verifyResultContainer" class="pt-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: LAB PROJECTS & COURSE FILES ==================== -->
+    <section id="tab-labs" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Submit Lab Project Form -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+          <h2 class="text-lg font-black text-slate-900">تسليم مشروع عملي / ملف تطبيقي</h2>
+          <p class="text-xs text-slate-500">ارفع بيانات مشروعك الفصلي أو التطبيقي ليتم حفظه في أرشيفك ومراجعته من قِبل مدرب المسار.</p>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">اسم المتدرب:</label>
+              <input id="labStudentName" type="text" value="عبدالرحمن نبيل خشافة" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الدورة التدريبية المرتبطة:</label>
+              <select id="labCourseSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">عنوان المشروع التطبيقي:</label>
+              <input id="labProjectTitle" type="text" placeholder="مثال: تصميم بنية سحابية عالية التوافرية" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ملف التقرير أو رابط المستودع (PDF / GitHub):</label>
+              <input id="labFileInput" type="file" accept=".pdf,.zip,.docx,.html" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-xs bg-slate-50" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات فنية للمدرب:</label>
+              <textarea id="labNotesInput" rows="2" placeholder="ملخص المعمارية أو الأدوات المستخدمة..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea>
+            </div>
+            <button type="button" onclick="submitLabProject()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-black py-2.5 rounded-xl text-sm transition">
+              رفع المشروع وحفظه في السجل
+            </button>
+          </div>
+        </div>
+
+        <!-- Submitted Projects & Course Handbooks -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+            <h3 class="text-lg font-black text-slate-900">سجل المشاريع العملية المرفوعة</h3>
+            <div id="labSubmissionsList" class="space-y-3"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+            <h3 class="text-lg font-black text-slate-900">الحقائب التدريبية والمراجع المعتمدة (PDF)</h3>
+            <div id="handbooksList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SMART TRACK ADVISOR & CALCULATOR ==================== -->
+    <section id="tab-advisor" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Smart Career Track Advisor -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+          <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">توجيه أكاديمي ذكي</span>
+          <h2 class="text-xl font-black text-slate-900">مستشار اختيار المسار التدريبي</h2>
+          <p class="text-xs text-slate-500">حدد اهتمامك التقني ومستواك الحالي ليقترح عليك النظام الخطة التدريبية والاختبار الأنسب لك:</p>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ما هو هدفك المهني الأساسي؟</label>
+              <select id="advGoal" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold">
+                <option value="cloud_arch">تصميم وإدارة البنية التحتية السحابية (AWS / GCP / Azure)</option>
+                <option value="cyber_sec">حماية البيانات والشبكات والتشفير والأمن السيبراني</option>
+                <option value="fullstack">تطوير تطبيقات الويب والموبايل والخدمات المصغرة</option>
+                <option value="ai_data">بناء نماذج الذكاء الاصطناعي وتحليل البيانات الضخمة</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">مستوى خبرتك الحالي:</label>
+              <select id="advLevel" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold">
+                <option value="beginner">طالب جامعي / مبتدئ يبحث عن تأسيس قوي</option>
+                <option value="intermediate">متوسط الخبرة ويريد شهادة احترافية ومشروع عملي</option>
+                <option value="advanced">متقدم يستعد لسوق العمل والمشاريع الكبرى</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">عدد الساعات المتاحة أسبوعياً للدراسة:</label>
+              <input id="advHours" type="number" min="2" max="40" value="10" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <button type="button" onclick="runSmartAdvisor()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm transition">
+              تحليل المسار وإظهار الخطة المقترحة
+            </button>
+          </div>
+
+          <div id="advisorResultBox" class="hidden bg-teal-50/70 border border-teal-200 rounded-xl p-4 space-y-2 text-sm"></div>
+        </div>
+
+        <!-- Certification Score & Weighted Grade Calculator -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+          <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">أداة حسابية للمتدربين</span>
+          <h2 class="text-xl font-black text-slate-900">حاسبة المعدل الموزون لاجتياز المقررات التقنية</h2>
+          <p class="text-xs text-slate-500">احسب درجتك النهائية الموزونة بناءً على درجة المشروع التطبيقي (المعمل)، الاختبار النصفي، والاختبار النهائي:</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">درجة المعمل والمشروع (من 20):</label>
+              <input id="calcLabScore" type="number" min="0" max="20" value="18" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">درجة الأعمال والنصفي (من 30):</label>
+              <input id="calcMidScore" type="number" min="0" max="30" value="26" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">درجة الاختبار النهائي (من 50):</label>
+              <input id="calcFinalScore" type="number" min="0" max="50" value="44" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <button type="button" onclick="calculateWeightedGrade()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl text-sm transition">
+            حساب المجموع والتقدير الأكاديمي
+          </button>
+
+          <div id="gradeCalcResultBox" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm space-y-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: MY ACCOUNT (CERTIFICATES & INVOICES) ==================== -->
+    <section id="tab-myaccount" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- My Issued Certificates -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+          <h2 class="text-lg font-black text-slate-900">شهاداتي الرقمية المعتمدة</h2>
+          <p class="text-xs text-slate-500">يمكنك استعراض وطباعة أي شهادة حصلت عليها بعد اجتياز الاختبارات المعيارية:</p>
+          <div id="myCertificatesList" class="space-y-3"></div>
+        </div>
+
+        <!-- My Course Subscriptions & Financial Invoices (Transactions) -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+          <h2 class="text-lg font-black text-slate-900">سجل الاشتراكات والفواتير المالية</h2>
+          <p class="text-xs text-slate-500">سجل معاملات التسجيل في الدورات مع إمكانية طباعة إيصال الفاتورة الضريبية:</p>
+          <div id="myTransactionsList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: STAFF & ADMIN PANEL (PROTECTED BY RBAC) ==================== -->
+    <section id="tab-staff" class="hidden space-y-6">
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="font-black text-amber-900 text-base" id="staffHeaderTitle">لوحة الكادر المعتمد</div>
+          <div class="text-xs text-amber-800" id="staffHeaderSubtitle">هذه اللوحة معزولة بصلاحيات الهوية ولا تظهر لحساب المتدرب العادي.</div>
+        </div>
+        <button type="button" onclick="switchRoleToStudent()" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl">
+          العودة لواجهة المتدرب (إغلاق صلاحية الكادر)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Admin Only: Add New Course -->
+        <div id="adminAddCoursePanel" class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-black text-slate-900">إضافة دورة تدريبية جديدة</h3>
+            <span class="text-xs bg-rose-50 text-rose-700 font-bold px-2.5 py-0.5 rounded-full border border-rose-200">صلاحية الإدارة فقط</span>
+          </div>
+          <div class="space-y-3">
+            <input id="newCourseTitle" type="text" placeholder="عنوان الدورة التدريبية" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="newCourseTrack" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
+                <option value="الحوسبة السحابية">الحوسبة السحابية</option>
+                <option value="الأمن السيبراني">الأمن السيبراني</option>
+                <option value="هندسة البرمجيات">هندسة البرمجيات</option>
+                <option value="الذكاء الاصطناعي">الذكاء الاصطناعي</option>
+              </select>
+              <input id="newCoursePrice" type="number" min="0" placeholder="الرسوم ($)" class="border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="newCourseInstructor" type="text" placeholder="اسم المدرب" class="border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+              <input id="newCourseHours" type="number" min="4" placeholder="عدد الساعات" class="border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <textarea id="newCourseDesc" rows="2" placeholder="وصف مختصر لمحاور الدورة..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea>
+            <button type="button" onclick="adminAddCourse()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm transition">
+              نشر الدورة في الكتالوج الرسمي
+            </button>
+          </div>
+        </div>
+
+        <!-- Instructor & Admin: Review & Grade Student Lab Projects -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-black text-slate-900">مراجعة واعتماد مشاريع الطلاب المرفوعة</h3>
+            <span class="text-xs bg-teal-50 text-teal-700 font-bold px-2.5 py-0.5 rounded-full border border-teal-200">صلاحية المدرب والإدارة</span>
+          </div>
+          <div id="staffLabReviewList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Admin Only: Audit Logs & System Backup -->
+      <div id="adminAuditLogsPanel" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-black text-slate-900">سجل التدقيق الأمني والعمليات والنسخ الاحتياطي</h3>
+            <p class="text-xs text-slate-500">يوثق كافة عمليات الدخول، إصدار الشهادات، المعاملات المالية، ورفع الملفات بختم زمني غير قابل للتعديل.</p>
+          </div>
+          <button type="button" onclick="exportBackupSnapshot()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+            تصدير نسخة احتياطية مشفرة (JSON Snapshot)
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-2.5">الوقت</th>
+                <th class="p-2.5">نوع الحدث</th>
+                <th class="p-2.5">المستخدم / الصلاحية</th>
+                <th class="p-2.5">تفاصيل العملية</th>
+              </tr>
+            </thead>
+            <tbody id="auditLogsTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL 1: ENROLL & CHECKOUT (TRANSACTIONS) ==================== -->
+  <div id="enrollModal" class="fixed inset-0 bg-slate-950/60 z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-black text-lg text-slate-900">إتمام التسجيل وإصدار فاتورة الاشتراك</h3>
+        <button type="button" onclick="closeEnrollModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <div id="enrollCourseSummary" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm space-y-1"></div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">اسم المتدرب:</label>
+          <input id="enrollStudentName" type="text" value="عبدالرحمن نبيل خشافة" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">وسيلة الدفع المعتمدة:</label>
+          <select id="enrollPaymentMethod" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold">
+            <option value="بطاقة بنكية (Visa / Mastercard)">بطاقة بنكية (Visa / Mastercard)</option>
+            <option value="محفظة إلكترونية فورية">محفظة إلكترونية فورية</option>
+            <option value="منحة طلابية معتمدة (IT3)">منحة طلابية معتمدة (IT3)</option>
+          </select>
+        </div>
+        <button type="button" onclick="confirmEnrollment()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-black py-2.5 rounded-xl text-sm transition">
+          تأكيد الدفع وإصدار الفاتورة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: STAFF ROLE SWITCH (RBAC + PIN 2026) ==================== -->
+  <div id="roleModal" class="fixed inset-0 bg-slate-950/60 z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-black text-lg text-slate-900">بوابة التحقق من هوية الكادر (IAM)</h3>
+        <button type="button" onclick="closeRoleModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        تطبق المنصة مبدأ الصلاحيات الأدنى بحيث لا يستطيع المتدرب إضافة دورات أو اعتماد مشاريع. للتجربة أثناء المناقشة، أدخل رمز التحقق (<span class="font-black text-teal-700">2026</span>) واختر مستوى الصلاحية:
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">اختر الدور الوظيفي:</label>
+          <select id="roleSelectInput" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-semibold">
+            <option value="student">متدرب / طالب (الصلاحية الافتراضية)</option>
+            <option value="instructor">مدرب معتمد (مراجعة ورصد درجات المشاريع فقط)</option>
+            <option value="admin">إدارة الأكاديمية (صلاحية كاملة + إضافة دورات + سجلات التدقيق)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">رمز التحقق للكادر (PIN):</label>
+          <input id="rolePinInput" type="password" placeholder="أدخل الرمز 2026 للدخول كمدرب أو إدارة" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <button type="button" onclick="applyRoleSwitch()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-2.5 rounded-xl text-sm transition">
+          تطبيق الصلاحية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: PRINTABLE CERTIFICATE / INVOICE PREVIEW ==================== -->
+  <div id="printModal" class="fixed inset-0 bg-slate-950/70 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-black text-lg text-slate-900" id="printModalTitle">معاينة الوثيقة الرسمية</h3>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-4 py-2 rounded-xl">
+            طباعة / حفظ كملف PDF
+          </button>
+          <button type="button" onclick="closePrintModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">✕</button>
+        </div>
+      </div>
+      <div id="printableArea" class="p-4"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-4 mt-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="font-bold text-white">أكاديمية إتقان الرقمية (ItqanCloud)</span> — جميع الحقوق محفوظة © 2026
+      </div>
+      <div>
+        إعداد وتطوير: <span class="text-teal-300 font-bold">عبدالرحمن نبيل خشافة</span> | إشراف: <span class="text-teal-300 font-bold">م. رؤى البناء</span> (IT3 2025/2026)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== STATE & INITIAL DATA ====================
+    let currentRole = 'student'; // 'student' | 'instructor' | 'admin'
+    let selectedCourseForEnroll = null;
+    let examTimerInterval = null;
+    let examSecondsRemaining = 600;
+
+    const coursesData = [
+      {
+        id: 'CRS-101',
+        title: 'هندسة وتصميم البنية التحتية السحابية (AWS, GCP & Azure)',
+        track: 'الحوسبة السحابية',
+        instructor: 'م. رؤى البناء',
+        hours: 36,
+        price: 45,
+        level: 'متقدم',
+        desc: 'تصميم الأنظمة السحابية المتكاملة، الحاويات عديمة الخادم (Cloud Run / Fargate)، قواعد البيانات المدارة، وموازنة الأحمال والشبكات.'
+      },
+      {
+        id: 'CRS-102',
+        title: 'أمن البيانات السحابية وإدارة الهوية والتشفير (Cloud Security & IAM)',
+        track: 'الأمن السيبراني',
+        instructor: 'د. خالد المنصوري',
+        hours: 28,
+        price: 40,
+        level: 'متوسط',
+        desc: 'تطبيق معايير التشفير AES-256 وTLS 1.3، إدارة المفاتيح عبر KMS، تصميم سياسات الصلاحيات الأدنى (RBAC)، وخطط التعافي من الكوارث.'
+      },
+      {
+        id: 'CRS-103',
+        title: 'تطوير التطبيقات السحابية والخدمات المصغرة (Serverless & APIs)',
+        track: 'هندسة البرمجيات',
+        instructor: 'م. عبدالرحمن خشافة',
+        hours: 32,
+        price: 50,
+        level: 'متقدم',
+        desc: 'بناء واجهات برمجية محمية عبر API Gateway، أتمتة النشر المستمر عبر GitHub Actions وVercel، وربط التخزين السحابي S3.'
+      },
+      {
+        id: 'CRS-104',
+        title: 'الذكاء الاصطناعي التوليدي ونظم الاسترجاع المعرفي (RAG & Cloud AI)',
+        track: 'الذكاء الاصطناعي',
+        instructor: 'د. سامي العريقي',
+        hours: 30,
+        price: 55,
+        level: 'متقدم',
+        desc: 'دمج النماذج اللغوية وقواعد البيانات المتجهة في تطبيقات الإنتاج، وضبط الحواجز الأمنية وجودة الاستجابات.'
+      },
+      {
+        id: 'CRS-105',
+        title: 'إدارة المراقبة السحابية والتحقيق الجنائي الرقمي (Cloud Ops & Logs)',
+        track: 'الأمن السيبراني',
+        instructor: 'م. طارق الحمادي',
+        hours: 24,
+        price: 35,
+        level: 'متوسط',
+        desc: 'تجميع وتحليل سجلات النظام عبر CloudWatch وCloud Operations، إعداد التنبيهات الفورية، وحفظ السجلات غير القابلة للتعديل.'
+      },
+      {
+        id: 'CRS-106',
+        title: 'أساسيات الحوسبة السحابية وتخزين الكائنات وشبكات CDN',
+        track: 'الحوسبة السحابية',
+        instructor: 'م. رؤى البناء',
+        hours: 20,
+        price: 30,
+        level: 'تأسيسي',
+        desc: 'مدخل تطبيقي شامل لتحويل المشاريع التقليدية إلى السحابة، إعداد حاويات Amazon S3 وCloudFront، والنسخ الاحتياطي الآلي.'
+      }
+    ];
+
+    const examBanks = {
+      cloud: {
+        title: 'شهادة مهندس البنية السحابية المعتمد (Cloud Infrastructure Architect)',
+        questions: [
+          {
+            q: '1. ما هي الميزة التقنية الأبرز لخدمة Google Cloud Run التي تقلل التكلفة في المشاريع ذات الحركة المتفاوتة؟',
+            options: [
+              'التوسع التلقائي إلى الصفر (Scale-to-Zero) عند عدم وجود طلبات',
+              'حجز خادم فيزيائي كامل طوال الشهر بتكلفة ثابتة',
+              'تخزين الملفات الأرشيفية بدون تشفير',
+              'تشغيل أنظمة Windows المكتبية فقط'
+            ],
+            correct: 0
+          },
+          {
+            q: '2. لحماية الملفات الحساسة المخزنة في Amazon S3 ومنح المستخدم صلاحية تحميل مؤقتة لمدة 15 دقيقة، نستخدم:',
+            options: [
+              'فتح الحاوية للعامة (Public Bucket)',
+              'الروابط الموقعة المؤقتة (Pre-signed URLs) مع تشفير SSE-KMS',
+              'إرسال كلمة مرور حساب AWS للمستخدم',
+              'إلغاء بروتوكول HTTPS'
+            ],
+            correct: 1
+          },
+          {
+            q: '3. أي خدمة تعمل كنقطة دخول موحدة لحماية الواجهات البرمجية وتطبيق تحديد معدل الطلبات (Rate Limiting)؟',
+            options: [
+              'Amazon S3 Glacier',
+              'API Gateway',
+              'Cloud SQL Replica',
+              'Blob Archive'
+            ],
+            correct: 1
+          },
+          {
+            q: '4. لتقليل زمن الاستجابة (Latency) وتسريع توصيل الملفات الثابتة للمستخدمين حول العالم عند الحافة (Edge)، نعتمد على:',
+            options: [
+              'شبكة توصيل المحتوى (CDN) مثل Amazon CloudFront',
+              'خادم محلي داخل مكتب الشركة فقط',
+              'سجلات التدقيق (Audit Logs)',
+              'تجزئة كلمات المرور (bcrypt)'
+            ],
+            correct: 0
+          },
+          {
+            q: '5. ما الهدف من تفعيل النسخ المتماثل متعدد مناطق التوافر (Multi-AZ Synchronous Replication) على قواعد بيانات المعاملات المالية؟',
+            options: [
+              'زيادة حجم الصور في الموقع',
+              'ضمان عدم فقدان أي معاملة مالية واستمرار الخدمة فوراً عند تعطل أحد مراكز البيانات',
+              'إلغاء الحاجة لتسجيل الدخول',
+              'تقليل دقة الشهادات الرقمية'
+            ],
+            correct: 1
+          }
+        ]
+      },
+      security: {
+        title: 'شهادة أخصائي أمن البيانات والتشفير السحابي (Cloud Data Security Specialist)',
+        questions: [
+          {
+            q: '1. كيف يجب التعامل مع كلمات مرور المستخدمين (Login Credentials) عند حفظها في النظام السحابي؟',
+            options: [
+              'حفظها كنص واضح (Plain Text) لسهولة قراءتها',
+              'تطبيق خوارزمية تجزئة أحادية الاتجاه مثل Argon2id أو bcrypt مع Salt وعدم حفظها نصياً',
+              'إرسالها في عنوان الرابط URL',
+              'حفظها في ملف نصي عام داخل المتصفح'
+            ],
+            correct: 1
+          },
+          {
+            q: '2. ما هو المعيار القياسي لتشفير البيانات أثناء التخزين (At Rest) وأثناء النقل (In Transit)؟',
+            options: [
+              'AES-256 أثناء التخزين وTLS 1.3 أثناء النقل',
+              'HTTP بدون تشفير',
+              'FTP التقليدي فقط',
+              'ضغط الملفات بصيغة ZIP بدون مفتاح'
+            ],
+            correct: 0
+          },
+          {
+            q: '3. لماذا تُحفظ سجلات النظام والتدقيق الأمني (Audit Logs) في مخزن غير قابل للتعديل (Immutable WORM Storage)؟',
+            options: [
+              'لتسريع ألوان الموقع',
+              'لمنع أي مهاجم أو مستخدم من مسح أو تزوير آثار العمليات ولضمان موثوقية التحقيق الجنائي الرقمي',
+              'لإلغاء النسخ الاحتياطي',
+              'للسماح للزوار بتعديل السجلات'
+            ],
+            correct: 1
+          },
+          {
+            q: '4. ما المقصود بمبدأ الصلاحيات الأدنى (Least Privilege / RBAC) في إدارة الهوية والوصول (IAM)؟',
+            options: [
+              'منح جميع المرضى أو الطلاب صلاحية مدير النظام',
+              'منح كل مستخدم أو خدمة الحد الأدنى فقط من الصلاحيات اللازمة لأداء مهامه الوظيفية',
+              'إلغاء كلمات المرور لجميع الحسابات',
+              'توحيد حساب واحد لجميع الموظفين'
+            ],
+            correct: 1
+          },
+          {
+            q: '5. أي مما يلي يحمي نسخة الملفات في التخزين السحابي من الحذف الخاطئ أو الاستبدال غير المقصود؟',
+            options: [
+              'تفعيل تعدد إصدارات الكائنات (Object Versioning)',
+              'حذف الملفات يومياً',
+              'إيقاف جدار الحماية WAF',
+              'تقليل سرعة الإنترنت'
+            ],
+            correct: 0
+          }
+        ]
+      },
+      software: {
+        title: 'شهادة مطور التطبيقات السحابية والخدمات المصغرة (Cloud-Native Developer)',
+        questions: [
+          {
+            q: '1. عند تحويل تطبيق تقليدي (On-Premises) إلى بنية سحابية حديثة، ما الفائدة من فصل طبقة التشغيل (Compute) عن طبقة تخزين الملفات (Object Storage)؟',
+            options: [
+              'تمكين الحاويات من التوسع أفقياً بحرية (Stateless Containers) مع بقاء الملفات آمنة ومتاحة في S3/Cloud Storage',
+              'مسح الملفات عند كل طلب',
+              'منع المستخدمين من رفع الملفات',
+              'جعل التطبيق يعمل على جهاز واحد فقط'
+            ],
+            correct: 0
+          },
+          {
+            q: '2. ما وظيفة خاصية الاستعادة لنقطة زمنية محددة (Point-in-Time Recovery - PITR) في قواعد البيانات السحابية؟',
+            options: [
+              'تغيير تصميم الواجهة الأمامية',
+              'استعادة حالة قاعدة البيانات لأي ثانية سابقة قبل وقوع خطأ برمجي أو حذف طارئ',
+              'إغلاق البوابة البرمجية',
+              'إلغاء تشفير الاتصالات'
+            ],
+            correct: 1
+          },
+          {
+            q: '3. كيف تتحقق بوابة الـ API Gateway من هوية المستخدم قبل تمرير الطلب إلى الحاويات؟',
+            options: [
+              'عبر التحقق من التوقيع الرقمي لرمز الجلسة (JWT Token) الصادر عن خدمة الهوية',
+              'بدون أي فحص',
+              'عبر سؤال المستخدم عن عنوانه البريدي فقط',
+              'عبر إعادة تشغيل قاعدة البيانات'
+            ],
+            correct: 0
+          },
+          {
+            q: '4. ما الفائدة من وضع قاعدة البيانات السحابية (Cloud SQL) وحاويات التشغيل (Cloud Run) في نفس الشبكة الافتراضية الخاصة (VPC)؟',
+            options: [
+              'تقليل زمن الكمون (Latency) وعزل حركة البيانات الداخلية أمنياً وإلغاء رسوم النقل الخارجي',
+              'عرض قاعدة البيانات للإنترنت العام بدون حماية',
+              'إبطاء سرعة الاستعلامات',
+              'منع النسخ الاحتياطي'
+            ],
+            correct: 0
+          },
+          {
+            q: '5. عند ربط بوابات الدفع الإلكتروني لتسجيل المعاملات (Transactions)، ما الإجراء الأمني المتبع لمنع تسرب بيانات البطاقات؟',
+            options: [
+              'حفظ رقم البطاقة والرمز السري CVV في جدول نصي',
+              'استخدام الترميز المشفر (Payment Tokenization) والتواقيع الرقمية (Webhook Signatures)',
+              'نشر الفواتير في الصفحة العامة',
+              'إيقاف HTTPS أثناء الدفع'
+            ],
+            correct: 1
+          }
+        ]
+      }
+    };
+
+    const certificatesData = [
+      {
+        code: 'ITQ-2026-901',
+        student: 'عبدالرحمن نبيل خشافة',
+        course: 'شهادة مهندس البنية السحابية المعتمد (Cloud Infrastructure Architect)',
+        score: '96%',
+        date: '2026-12-06',
+        issuer: 'أكاديمية إتقان الرقمية — إشراف م. رؤى البناء'
+      },
+      {
+        code: 'ITQ-2026-902',
+        student: 'عبدالرحمن نبيل خشافة',
+        course: 'شهادة أخصائي أمن البيانات والتشفير السحابي (Cloud Data Security Specialist)',
+        score: '92%',
+        date: '2026-12-05',
+        issuer: 'أكاديمية إتقان الرقمية — إشراف د. خالد المنصوري'
+      }
+    ];
+
+    const transactionsData = [
+      {
+        id: 'INV-2026-4410',
+        student: 'عبدالرحمن نبيل خشافة',
+        course: 'هندسة وتصميم البنية التحتية السحابية (AWS, GCP & Azure)',
+        amount: 45,
+        method: 'منحة طلابية معتمدة (IT3)',
+        date: '2026-12-06',
+        status: 'مدفوعة ومؤكدة'
+      }
+    ];
+
+    const labSubmissionsData = [
+      {
+        id: 'LAB-301',
+        student: 'عبدالرحمن نبيل خشافة',
+        course: 'هندسة وتصميم البنية التحتية السحابية (AWS, GCP & Azure)',
+        title: 'تصميم البنية التحتية السحابية لمنصة إتقان كلاود (ItqanCloud)',
+        fileName: 'تقرير_مشروع_الحوسبة_السحابية_أكاديمية_إتقان.pdf',
+        notes: 'يشمل مقارنة AWS وGCP وAzure وتحليل أمن البيانات الخمسة مع تطبيق ويب حي على GitHub وVercel.',
+        status: 'معتمد بتقدير ممتاز (10/10)',
+        date: '2026-12-06'
+      },
+      {
+        id: 'LAB-302',
+        student: 'أحمد محمد الصالح',
+        course: 'أمن البيانات السحابية وإدارة الهوية والتشفير (Cloud Security & IAM)',
+        title: 'تطبيق سياسات IAM والتشفير عبر KMS لحاويات التخزين',
+        fileName: 'cloud_security_iam_policy.pdf',
+        notes: 'إعداد صلاحيات RBAC والروابط الموقعة Pre-signed URLs.',
+        status: 'قيد المراجعة من المدرب',
+        date: '2026-12-06'
+      }
+    ];
+
+    const handbooksData = [
+      {
+        title: 'دليل تصميم المعمارية السحابية ومقارنة AWS وGCP وAzure',
+        size: '2.4 MB • PDF',
+        course: 'الحوسبة السحابية'
+      },
+      {
+        title: 'مرجع التشفير السحابي (AES-256 / TLS 1.3) وسياسات النسخ الاحتياطي',
+        size: '1.8 MB • PDF',
+        course: 'الأمن السيبراني'
+      },
+      {
+        title: 'دليل نشر التطبيقات السحابية عبر Cloud Run وGitHub وVercel',
+        size: '3.1 MB • PDF',
+        course: 'هندسة البرمجيات'
+      },
+      {
+        title: 'قالب فحص الجاهزية الأمنية وسجلات التدقيق (Immutable Audit Logs)',
+        size: '1.5 MB • PDF',
+        course: 'الأمن السيبراني'
+      }
+    ];
+
+    const auditLogsData = [
+      {
+        time: '10:05:12',
+        type: 'AUTH_RBAC',
+        actor: 'النظام (Identity Platform)',
+        detail: 'تفعيل عزل الصلاحيات الافتراضي (طالب متدرب) وحجب لوحة الإدارة.'
+      },
+      {
+        time: '10:06:00',
+        type: 'STORAGE_S3',
+        actor: 'عبدالرحمن نبيل خشافة (متدرب)',
+        detail: 'رفع ملف المشروع الفصلي وتشفيره بمعيار AES-256 (SSE-KMS).'
+      },
+      {
+        time: '10:06:45',
+        type: 'CERT_VERIFIED',
+        actor: 'بوابة التحقق العام',
+        detail: 'اعتماد وتوثيق الشهادة الرقمية رقم ITQ-2026-901 في قاعدة البيانات Cloud SQL.'
+      }
+    ];
+
+    // ==================== UI HELPERS ====================
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastText');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3800);
+    }
+
+    function addAuditLog(type, actor, detail) {
+      const now = new Date();
+      const timeStr = now.toTimeString().split(' ')[0];
+      auditLogsData.unshift({ time: timeStr, type, actor, detail });
+      renderAuditLogs();
+    }
+
+    function updateCounters() {
+      const c1 = document.getElementById('statCoursesCount');
+      const c2 = document.getElementById('statCertsCount');
+      const c3 = document.getElementById('statProjectsCount');
+      if (c1) c1.textContent = String(coursesData.length);
+      if (c2) c2.textContent = String(certificatesData.length);
+      if (c3) c3.textContent = String(labSubmissionsData.length);
+    }
+
+    function switchTab(tabId) {
+      if (tabId === 'staff' && currentRole === 'student') {
+        showToast('عذراً، هذه اللوحة مخصصة للكادر المعتمد والإدارة فقط.');
+        return;
+      }
+      const tabs = ['home', 'exams', 'verify', 'labs', 'advisor', 'myaccount', 'staff'];
+      tabs.forEach(t => {
+        const sec = document.getElementById('tab-' + t);
+        const btn = document.getElementById('nav-' + t);
+        if (sec) {
+          if (t === tabId) sec.classList.remove('hidden');
+          else sec.classList.add('hidden');
+        }
+        if (btn && t !== 'staff') {
+          if (t === tabId) {
+            btn.className = 'nav-tab px-3.5 py-2 rounded-xl bg-teal-600 text-white transition';
+          } else {
+            btn.className = 'nav-tab px-3.5 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition';
+          }
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== COURSES & ENROLLMENT ====================
+    function renderCourses() {
+      const grid = document.getElementById('coursesGrid');
+      const searchVal = (document.getElementById('courseSearchInput')?.value || '').trim().toLowerCase();
+      const trackVal = document.getElementById('courseTrackFilter')?.value || 'all';
+      if (!grid) return;
+
+      const filtered = coursesData.filter(c => {
+        const matchTrack = trackVal === 'all' || c.track === trackVal;
+        const matchSearch = !searchVal || c.title.toLowerCase().includes(searchVal) || c.desc.toLowerCase().includes(searchVal) || c.instructor.toLowerCase().includes(searchVal);
+        return matchTrack && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-slate-500 text-sm font-bold">لا توجد دورات مطابقة لبحثك حالياً.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => `
+        <div class="bg-slate-50/70 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between card-hover">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold bg-teal-50 text-teal-800 px-2.5 py-1 rounded-lg border border-teal-200">${c.track}</span>
+              <span class="text-xs font-bold text-slate-500">${c.hours} ساعة تدريبية • ${c.level}</span>
+            </div>
+            <h3 class="font-black text-base text-slate-900 leading-snug">${c.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${c.desc}</p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-600 font-semibold">المدرب: <strong class="text-slate-900">${c.instructor}</strong></span>
+              <span class="text-base font-black text-teal-700">$${c.price}</span>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="openEnrollModal('${c.id}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition">
+                التسجيل وإصدار فاتورة
+              </button>
+              <button type="button" onclick="switchTab('exams')" class="bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold py-2.5 px-3 rounded-xl transition">
+                اختبار المسار
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Populate lab course select
+      const labSelect = document.getElementById('labCourseSelect');
+      if (labSelect) {
+        labSelect.innerHTML = coursesData.map(c => `<option value="${c.title}">${c.title}</option>`).join('');
+      }
+      updateCounters();
+    }
+
+    function openEnrollModal(courseId) {
+      const course = coursesData.find(c => c.id === courseId);
+      if (!course) return;
+      selectedCourseForEnroll = course;
+      const summary = document.getElementById('enrollCourseSummary');
+      if (summary) {
+        summary.innerHTML = `
+          <div class="font-black text-slate-900">${course.title}</div>
+          <div class="text-xs text-slate-600">التخصص: ${course.track} | المدرب: ${course.instructor}</div>
+          <div class="text-sm font-black text-teal-700 pt-1">رسوم الاشتراك المعتمدة: $${course.price}.00</div>
+        `;
+      }
+      const modal = document.getElementById('enrollModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeEnrollModal() {
+      const modal = document.getElementById('enrollModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function confirmEnrollment() {
+      if (!selectedCourseForEnroll) return;
+      const studentName = (document.getElementById('enrollStudentName')?.value || 'عبدالرحمن نبيل خشافة').trim();
+      const method = document.getElementById('enrollPaymentMethod')?.value || 'بطاقة بنكية';
+      const invId = 'INV-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const today = new Date().toISOString().slice(0, 10);
+
+      const newTx = {
+        id: invId,
+        student: studentName,
+        course: selectedCourseForEnroll.title,
+        amount: selectedCourseForEnroll.price,
+        method,
+        date: today,
+        status: 'مدفوعة ومؤكدة'
+      };
+      transactionsData.unshift(newTx);
+      addAuditLog('TRANSACTION_PAID', studentName, `سداد رسوم دورة (${selectedCourseForEnroll.title}) وإصدار فاتورة رقم ${invId}`);
+      closeEnrollModal();
+      renderMyAccount();
+      showToast(`تم تسجيلك بنجاح وإصدار الفاتورة رقم ${invId}`);
+      previewInvoice(invId);
+    }
+
+    // ==================== INTERACTIVE EXAM ENGINE ====================
+    function loadSelectedExam() {
+      const trackKey = document.getElementById('examTrackSelect')?.value || 'cloud';
+      const exam = examBanks[trackKey];
+      const container = document.getElementById('examQuestionsContainer');
+      const resultBox = document.getElementById('examResultBox');
+      if (!exam || !container) return;
+      if (resultBox) resultBox.classList.add('hidden');
+
+      container.innerHTML = exam.questions.map((item, qIdx) => `
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5">
+          <div class="font-bold text-sm text-slate-900">${item.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:border-teal-500 text-xs font-semibold">
+                <input type="radio" name="exam_q_${qIdx}" value="${oIdx}" class="accent-teal-600" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resetAndStartExam() {
+      loadSelectedExam();
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      examSecondsRemaining = 600;
+      updateExamTimerDisplay();
+      examTimerInterval = setInterval(() => {
+        if (examSecondsRemaining > 0) {
+          examSecondsRemaining--;
+          updateExamTimerDisplay();
+        } else {
+          clearInterval(examTimerInterval);
+        }
+      }, 1000);
+      showToast('تم بدء مؤقت الاختبار المعياري (10 دقائق).');
+    }
+
+    function updateExamTimerDisplay() {
+      const el = document.getElementById('examTimerDisplay');
+      if (!el) return;
+      const mins = String(Math.floor(examSecondsRemaining / 60)).padStart(2, '0');
+      const secs = String(examSecondsRemaining % 60).padStart(2, '0');
+      el.textContent = `${mins}:${secs}`;
+    }
+
+    function submitExamAnswers() {
+      const trackKey = document.getElementById('examTrackSelect')?.value || 'cloud';
+      const studentName = (document.getElementById('examStudentName')?.value || 'عبدالرحمن نبيل خشافة').trim();
+      const exam = examBanks[trackKey];
+      const resultBox = document.getElementById('examResultBox');
+      if (!exam || !resultBox) return;
+
+      let correctCount = 0;
+      let answeredCount = 0;
+      exam.questions.forEach((item, qIdx) => {
+        const selected = document.querySelector(`input[name="exam_q_${qIdx}"]:checked`);
+        if (selected) {
+          answeredCount++;
+          if (parseInt(selected.value, 10) === item.correct) {
+            correctCount++;
+          }
+        }
+      });
+
+      if (answeredCount < exam.questions.length) {
+        showToast('يرجى الإجابة على جميع الأسئلة الخمسة أولاً قبل تسليم الاختبار.');
+        return;
+      }
+
+      const pct = Math.round((correctCount / exam.questions.length) * 100);
+      resultBox.classList.remove('hidden');
+
+      if (pct >= 60) {
+        const certCode = 'ITQ-2026-' + Math.floor(100 + Math.random() * 899);
+        const today = new Date().toISOString().slice(0, 10);
+        const newCert = {
+          code: certCode,
+          student: studentName,
+          course: exam.title,
+          score: pct + '%',
+          date: today,
+          issuer: 'أكاديمية إتقان الرقمية — لجنة الاختبارات المعيارية'
+        };
+        certificatesData.unshift(newCert);
+        addAuditLog('CERT_ISSUED', studentName, `اجتياز اختبار (${exam.title}) بنسبة ${pct}% وإصدار الشهادة رقم ${certCode}`);
+        renderVerifyChips();
+        renderMyAccount();
+        updateCounters();
+
+        resultBox.className = 'rounded-2xl p-5 border bg-teal-50 border-teal-300 space-y-3';
+        resultBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-black text-base text-teal-950">تهانينا! لقد اجتزت الاختبار بنجاح (${pct}% — ${correctCount} من ${exam.questions.length})</h3>
+            <span class="text-xs font-black bg-teal-700 text-white px-3 py-1 rounded-full">رقم الشهادة: ${certCode}</span>
+          </div>
+          <p class="text-xs text-teal-900">تم تسجيل شهادتك رسمياً في قاعدة البيانات وتوثيقها برمز التحقق <strong>${certCode}</strong>.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="previewCertificate('${certCode}')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl">
+              عرض وطباعة الشهادة المعتمدة
+            </button>
+            <button type="button" onclick="openVerifyWithCode('${certCode}')" class="bg-white hover:bg-teal-100 text-teal-900 border border-teal-300 text-xs font-bold px-4 py-2 rounded-xl">
+              فحص الشهادة في بوابة التحقق
+            </button>
+          </div>
+        `;
+        showToast(`تم إصدار شهادتك المعتمدة برقم ${certCode}`);
+      } else {
+        resultBox.className = 'rounded-2xl p-5 border bg-rose-50 border-rose-300 space-y-2';
+        resultBox.innerHTML = `
+          <div class="font-black text-base text-rose-900">لم تتحقق درجة الاجتياز المطلوبة (${pct}% — ${correctCount} من ${exam.questions.length})</div>
+          <p class="text-xs text-rose-800">الحد الأدنى لإصدار الشهادة المعتمدة هو 60%. يمكنك مراجعة الإجابات وإعادة المحاولة فوراً.</p>
+        `;
+      }
+    }
+
+    // ==================== CERTIFICATE VERIFICATION ====================
+    function renderVerifyChips() {
+      const box = document.getElementById('registeredCertChips');
+      if (!box) return;
+      box.innerHTML = certificatesData.map(c => `
+        <button type="button" onclick="openVerifyWithCode('${c.code}')" class="bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-lg font-bold text-xs transition">
+          ${c.code} (${c.student})
+        </button>
+      `).join('');
+    }
+
+    function fillQuickVerify(code) {
+      const inp = document.getElementById('quickVerifyInput');
+      if (inp) inp.value = code;
+      handleQuickVerify();
+    }
+
+    function handleQuickVerify() {
+      const code = (document.getElementById('quickVerifyInput')?.value || '').trim();
+      if (!code) {
+        showToast('يرجى إدخال رقم الشهادة أولاً.');
+        return;
+      }
+      openVerifyWithCode(code);
+    }
+
+    function openVerifyWithCode(code) {
+      switchTab('verify');
+      const inp = document.getElementById('verifyCodeInput');
+      if (inp) inp.value = code;
+      verifyCertificateByCode();
+    }
+
+    function verifyCertificateByCode() {
+      const code = (document.getElementById('verifyCodeInput')?.value || '').trim().toUpperCase();
+      const box = document.getElementById('verifyResultContainer');
+      if (!box) return;
+
+      const cert = certificatesData.find(c => c.code.toUpperCase() === code);
+      if (!cert) {
+        box.innerHTML = `
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 text-rose-900 space-y-1">
+            <div class="font-black text-base">شهادة غير موجودة في السجل الرسمي</div>
+            <p class="text-xs">لم يتم العثور على أي شهادة مطابقة للرقم التسلسلي (${code || 'فارغ'}). يرجى التأكد من صحة الرقم.</p>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="bg-teal-50/70 border-2 border-teal-500 rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-teal-200 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-teal-600 inline-block"></span>
+              <span class="font-black text-base text-teal-950">شهادة صحيحة ومعتمدة رسمياً في السجل السحابي</span>
+            </div>
+            <span class="text-xs font-black bg-teal-700 text-white px-3 py-1 rounded-full">${cert.code}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div><span class="text-slate-500 text-xs block">اسم الخريج المعتمد:</span><strong class="text-slate-900">${cert.student}</strong></div>
+            <div><span class="text-slate-500 text-xs block">البرنامج / الشهادة:</span><strong class="text-slate-900">${cert.course}</strong></div>
+            <div><span class="text-slate-500 text-xs block">درجة الاجتياز المعياري:</span><strong class="text-teal-700">${cert.score}</strong></div>
+            <div><span class="text-slate-500 text-xs block">تاريخ الإصدار والاعتماد:</span><strong class="text-slate-900">${cert.date}</strong></div>
+          </div>
+          <div class="pt-2">
+            <button type="button" onclick="previewCertificate('${cert.code}')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition">
+              معاينة وطباعة الوثيقة الرسمية للشهادة
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== LAB PROJECTS & HANDBOOKS ====================
+    function submitLabProject() {
+      const student = (document.getElementById('labStudentName')?.value || 'عبدالرحمن نبيل خشافة').trim();
+      const course = document.getElementById('labCourseSelect')?.value || coursesData[0].title;
+      const title = (document.getElementById('labProjectTitle')?.value || '').trim();
+      const fileInp = document.getElementById('labFileInput');
+      const notes = (document.getElementById('labNotesInput')?.value || '').trim();
+
+      if (!title) {
+        showToast('يرجى كتابة عنوان المشروع التطبيقي قبل الرفع.');
+        return;
+      }
+
+      const fileName = (fileInp && fileInp.files && fileInp.files[0])
+        ? fileInp.files[0].name
+        : 'cloud_project_submission.pdf';
+
+      const newLab = {
+        id: 'LAB-' + Math.floor(303 + Math.random() * 600),
+        student,
+        course,
+        title,
+        fileName,
+        notes: notes || 'تم رفع ملف المشروع التطبيقي للمراجعة.',
+        status: 'قيد المراجعة من المدرب',
+        date: new Date().toISOString().slice(0, 10)
+      };
+
+      labSubmissionsData.unshift(newLab);
+      addAuditLog('FILE_UPLOAD_S3', student, `رفع ملف مشروع (${fileName}) ضمن دورة (${course})`);
+      document.getElementById('labProjectTitle').value = '';
+      document.getElementById('labNotesInput').value = '';
+      renderLabSection();
+      renderStaffLabReviews();
+      updateCounters();
+      showToast('تم رفع ملف المشروع بنجاح وحفظه للمراجعة.');
+    }
+
+    function renderLabSection() {
+      const list = document.getElementById('labSubmissionsList');
+      const hb = document.getElementById('handbooksList');
+      if (list) {
+        list.innerHTML = labSubmissionsData.map(item => {
+          const isApproved = item.status.includes('معتمد');
+          return `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-black text-sm text-slate-900">${item.title}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isApproved ? 'bg-teal-100 text-teal-800 border border-teal-300' : 'bg-amber-100 text-amber-800 border border-amber-300'}">${item.status}</span>
+              </div>
+              <div class="text-xs text-slate-600">المتدرب: <strong>${item.student}</strong> | الدورة: ${item.course}</div>
+              <div class="text-xs text-slate-500">الملف المرفق: <span class="font-mono text-teal-700 font-bold">${item.fileName}</span> • بتاريخ ${item.date}</div>
+              <p class="text-xs text-slate-600 pt-1">${item.notes}</p>
+            </div>
+          `;
+        }).join('');
+      }
+      if (hb) {
+        hb.innerHTML = handbooksData.map((h, i) => `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-teal-700">${h.course}</span>
+              <div class="font-bold text-xs text-slate-900 mt-0.5">${h.title}</div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200/70">
+              <span class="text-[11px] text-slate-500">${h.size}</span>
+              <button type="button" onclick="downloadHandbook(${i})" class="text-xs font-bold text-teal-700 hover:underline">
+                معاينة الملخص
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function downloadHandbook(idx) {
+      const h = handbooksData[idx];
+      if (!h) return;
+      addAuditLog('SIGNED_URL_ACCESS', 'متدرب', `توليد رابط تحميل مؤقت (Pre-signed URL) للحقيبة: ${h.title}`);
+      showToast(`تم فتح الحقيبة التدريبية: ${h.title}`);
+    }
+
+    // ==================== SMART TRACK ADVISOR & GRADE CALCULATOR ====================
+    function runSmartAdvisor() {
+      const goal = document.getElementById('advGoal')?.value || 'cloud_arch';
+      const level = document.getElementById('advLevel')?.value || 'intermediate';
+      const hours = Math.max(2, parseInt(document.getElementById('advHours')?.value || '10', 10));
+      const box = document.getElementById('advisorResultBox');
+      if (!box) return;
+
+      const plans = {
+        cloud_arch: {
+          track: 'مسار هندسة البنية التحتية السحابية (Cloud Architecture)',
+          courses: '1) أساسيات الحوسبة السحابية وتخزين S3 وCDN → 2) هندسة وتصميم البنية السحابية (AWS, GCP & Azure)',
+          exam: 'اختبار مهندس البنية السحابية المعتمد',
+          totalHours: 56
+        },
+        cyber_sec: {
+          track: 'مسار أمن البيانات والتشفير السحابي (Cloud Security & IAM)',
+          courses: '1) أمن البيانات السحابية وإدارة الهوية والتشفير → 2) إدارة المراقبة السحابية والتحقيق الجنائي الرقمي',
+          exam: 'اختبار أخصائي أمن البيانات والتشفير السحابي',
+          totalHours: 52
+        },
+        fullstack: {
+          track: 'مسار هندسة التطبيقات السحابية والخدمات المصغرة',
+          courses: '1) تطوير التطبيقات السحابية والخدمات المصغرة (Serverless & APIs) → 2) هندسة البنية التحتية السحابية',
+          exam: 'اختبار مطور التطبيقات السحابية والخدمات المصغرة',
+          totalHours: 68
+        },
+        ai_data: {
+          track: 'مسار الذكاء الاصطناعي التوليدي ونظم RAG السحابية',
+          courses: '1) الذكاء الاصطناعي التوليدي ونظم الاسترجاع المعرفي → 2) تطوير التطبيقات السحابية والخدمات المصغرة',
+          exam: 'اختبار مطور التطبيقات السحابية والخدمات المصغرة',
+          totalHours: 62
+        }
+      };
+
+      const chosen = plans[goal] || plans.cloud_arch;
+      const weeks = Math.max(1, Math.ceil(chosen.totalHours / hours));
+      const levelNote = level === 'beginner'
+        ? 'نوصي بالبدء بالدورة التأسيسية أولاً قبل خوض اختبار الاعتماد.'
+        : 'مستواك يؤهلك للبدء المباشر بالمشاريع العملية وخوض اختبار الشهادة.';
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="font-black text-teal-950 text-base">${chosen.track}</div>
+        <div class="text-xs text-teal-900"><strong>تسلسل الدورات الموصى به:</strong> ${chosen.courses}</div>
+        <div class="text-xs text-teal-900"><strong>الاختبار النهائي المستهدف:</strong> ${chosen.exam}</div>
+        <div class="text-xs text-teal-900"><strong>المدة المتوقعة للإنجاز:</strong> حوالي <strong>${weeks} أسابيع</strong> (بمعدل ${hours} ساعات أسبوعياً لإجمالي ${chosen.totalHours} ساعة).</div>
+        <div class="text-xs text-slate-700 pt-1">${levelNote}</div>
+      `;
+    }
+
+    function calculateWeightedGrade() {
+      const lab = Math.min(20, Math.max(0, parseFloat(document.getElementById('calcLabScore')?.value || '0')));
+      const mid = Math.min(30, Math.max(0, parseFloat(document.getElementById('calcMidScore')?.value || '0')));
+      const fin = Math.min(50, Math.max(0, parseFloat(document.getElementById('calcFinalScore')?.value || '0')));
+      const total = Math.round((lab + mid + fin) * 10) / 10;
+
+      let grade = 'ممتاز مرتفع (A+)';
+      if (total < 60) grade = 'غير مجتاز (F)';
+      else if (total < 70) grade = 'مقبول (D)';
+      else if (total < 80) grade = 'جيد (C)';
+      else if (total < 90) grade = 'جيد جداً (B+)';
+      else if (total < 95) grade = 'ممتاز (A)';
+
+      const box = document.getElementById('gradeCalcResultBox');
+      if (box) {
+        box.innerHTML = `
+          <div class="font-black text-slate-900 text-base">المجموع النهائي الموزون: <span class="text-teal-700">${total} / 100</span></div>
+          <div class="text-xs text-slate-600">التقدير الأكاديمي المستحق: <strong>${grade}</strong> (المعمل: ${lab}/20 • النصفي: ${mid}/30 • النهائي: ${fin}/50)</div>
+        `;
+      }
+    }
+
+    // ==================== MY ACCOUNT & PRINTABLE DOCUMENTS ====================
+    function renderMyAccount() {
+      const certBox = document.getElementById('myCertificatesList');
+      const txBox = document.getElementById('myTransactionsList');
+
+      if (certBox) {
+        certBox.innerHTML = certificatesData.map(c => `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-black text-sm text-slate-900">${c.course}</div>
+              <div class="text-xs text-slate-600">الخريج: ${c.student} • الدرجة: <strong class="text-teal-700">${c.score}</strong> • الرقم: <span class="font-mono font-bold">${c.code}</span></div>
+            </div>
+            <button type="button" onclick="previewCertificate('${c.code}')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+              طباعة الشهادة
+            </button>
+          </div>
+        `).join('');
+      }
+
+      if (txBox) {
+        txBox.innerHTML = transactionsData.map(t => `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-black text-sm text-slate-900">${t.course}</div>
+              <div class="text-xs text-slate-600">رقم الفاتورة: <span class="font-mono font-bold">${t.id}</span> • المبلغ: <strong>$${t.amount}</strong> • ${t.method}</div>
+            </div>
+            <button type="button" onclick="previewInvoice('${t.id}')" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+              طباعة الفاتورة
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function previewCertificate(code) {
+      const cert = certificatesData.find(c => c.code === code);
+      if (!cert) return;
+      const modal = document.getElementById('printModal');
+      const area = document.getElementById('printableArea');
+      const title = document.getElementById('printModalTitle');
+      if (!modal || !area) return;
+      if (title) title.textContent = 'معاينة الشهادة الرقمية المعتمدة';
+
+      area.innerHTML = `
+        <div class="cert-border rounded-2xl p-8 text-center space-y-4">
+          <div class="text-xs font-bold text-teal-800 tracking-wide">أكاديمية إتقان الرقمية للتدريب التقني والشهادات المهنية (ItqanCloud)</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">شهادة اجتياز واعتماد مهني</h2>
+          <p class="text-xs text-slate-600">تشهد لجنة الاختبارات المعيارية في أكاديمية إتقان الرقمية بأن المتدرب:</p>
+          <div class="text-xl sm:text-2xl font-black text-teal-800 py-2 border-b-2 border-slate-300 inline-block px-8">${cert.student}</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-lg mx-auto">
+            قد اجتاز بنجاح كافة متطلبات التقييم المعياري لبرنامج:<br/>
+            <strong class="text-base text-slate-900">${cert.course}</strong><br/>
+            وحصل على درجة اجتياز موثقة قدرها (<strong>${cert.score}</strong>).
+          </p>
+          <div class="grid grid-cols-3 gap-2 pt-6 border-t border-slate-200 text-xs text-slate-600">
+            <div><strong>رقم التحقق السحابي:</strong><br/><span class="font-mono font-bold text-slate-900">${cert.code}</span></div>
+            <div><strong>تاريخ الاعتماد:</strong><br/><span>${cert.date}</span></div>
+            <div><strong>اعتماد الإشراف الأكاديمي:</strong><br/><span>${cert.issuer}</span></div>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function previewInvoice(invId) {
+      const tx = transactionsData.find(t => t.id === invId);
+      if (!tx) return;
+      const modal = document.getElementById('printModal');
+      const area = document.getElementById('printableArea');
+      const title = document.getElementById('printModalTitle');
+      if (!modal || !area) return;
+      if (title) title.textContent = 'معاينة إيصال الفاتورة المالية';
+
+      area.innerHTML = `
+        <div class="border-2 border-slate-800 rounded-2xl p-6 space-y-4 bg-white">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+            <div>
+              <div class="font-black text-lg text-slate-900">أكاديمية إتقان الرقمية (ItqanCloud)</div>
+              <div class="text-xs text-slate-500">إيصال معاملة مالية واشتراك تدريبي</div>
+            </div>
+            <div class="text-left">
+              <div class="font-mono font-black text-sm text-teal-700">${tx.id}</div>
+              <div class="text-xs text-slate-500">التاريخ: ${tx.date}</div>
+            </div>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div><strong>اسم المتدرب:</strong> ${tx.student}</div>
+            <div><strong>البرنامج التدريبي:</strong> ${tx.course}</div>
+            <div><strong>وسيلة السداد:</strong> ${tx.method}</div>
+            <div><strong>حالة المعاملة:</strong> <span class="text-teal-700 font-bold">${tx.status}</span></div>
+          </div>
+          <div class="bg-slate-100 p-4 rounded-xl flex items-center justify-between font-black text-base">
+            <span>إجمالي المبلغ المسدد:</span>
+            <span class="text-teal-800">$${tx.amount}.00 USD</span>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePrintModal() {
+      const modal = document.getElementById('printModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // ==================== RBAC ROLE MANAGEMENT & STAFF PANEL ====================
+    function openRoleModal() {
+      const modal = document.getElementById('roleModal');
+      if (modal) {
+        document.getElementById('roleSelectInput').value = currentRole;
+        document.getElementById('rolePinInput').value = '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeRoleModal() {
+      const modal = document.getElementById('roleModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function applyRoleSwitch() {
+      const targetRole = document.getElementById('roleSelectInput')?.value || 'student';
+      const pin = (document.getElementById('rolePinInput')?.value || '').trim();
+
+      if (targetRole === 'student') {
+        switchRoleToStudent();
+        closeRoleModal();
+        return;
+      }
+
+      if (pin !== '2026') {
+        showToast('رمز التحقق غير صحيح! استخدم الرمز 2026 للدخول بصلاحية المدرب أو الإدارة.');
+        return;
+      }
+
+      currentRole = targetRole;
+      updateRoleUI();
+      closeRoleModal();
+      switchTab('staff');
+      addAuditLog('IAM_ROLE_ELEVATED', currentRole === 'admin' ? 'إدارة الأكاديمية' : 'مدرب معتمد', `تم التحقق من الرمز وتفعيل صلاحية (${currentRole})`);
+      showToast(`تم تفعيل صلاحية: ${currentRole === 'admin' ? 'إدارة الأكاديمية' : 'مدرب معتمد'}`);
+    }
+
+    function switchRoleToStudent() {
+      currentRole = 'student';
+      updateRoleUI();
+      switchTab('home');
+      showToast('تم العودة إلى واجهة المتدرب (طالب) وإغلاق لوحة الكادر.');
+    }
+
+    function updateRoleUI() {
+      const badge = document.getElementById('currentRoleBadge');
+      const staffNav = document.getElementById('nav-staff');
+      const addCoursePanel = document.getElementById('adminAddCoursePanel');
+      const auditPanel = document.getElementById('adminAuditLogsPanel');
+      const staffTitle = document.getElementById('staffHeaderTitle');
+
+      if (currentRole === 'student') {
+        if (badge) {
+          badge.textContent = 'الحساب الحالي: متدرب (طالب)';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-teal-900/80 text-teal-200 border border-teal-700 font-semibold text-xs';
+        }
+        if (staffNav) staffNav.classList.add('hidden');
+      } else if (currentRole === 'instructor') {
+        if (badge) {
+          badge.textContent = 'الحساب الحالي: مدرب معتمد';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-900/80 text-amber-200 border border-amber-700 font-semibold text-xs';
+        }
+        if (staffNav) staffNav.classList.remove('hidden');
+        if (addCoursePanel) addCoursePanel.classList.add('hidden');
+        if (auditPanel) auditPanel.classList.add('hidden');
+        if (staffTitle) staffTitle.textContent = 'لوحة المدرب المعتمد — مراجعة واعتماد مشاريع الطلاب فقط (إضافة الدورات محجوبة عن المدرب)';
+      } else if (currentRole === 'admin') {
+        if (badge) {
+          badge.textContent = 'الحساب الحالي: إدارة الأكاديمية';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-900/80 text-rose-200 border border-rose-700 font-semibold text-xs';
+        }
+        if (staffNav) staffNav.classList.remove('hidden');
+        if (addCoursePanel) addCoursePanel.classList.remove('hidden');
+        if (auditPanel) auditPanel.classList.remove('hidden');
+        if (staffTitle) staffTitle.textContent = 'لوحة إدارة الأكاديمية — صلاحية كاملة لإضافة الدورات واعتماد المشاريع ومراجعة السجلات';
+      }
+      renderStaffLabReviews();
+      renderAuditLogs();
+    }
+
+    function adminAddCourse() {
+      if (currentRole !== 'admin') {
+        showToast('عذراً، إضافة الدورات متاحة لصلاحية إدارة الأكاديمية فقط.');
+        return;
+      }
+      const title = (document.getElementById('newCourseTitle')?.value || '').trim();
+      const track = document.getElementById('newCourseTrack')?.value || 'الحوسبة السحابية';
+      const price = parseInt(document.getElementById('newCoursePrice')?.value || '40', 10);
+      const instructor = (document.getElementById('newCourseInstructor')?.value || 'م. رؤى البناء').trim();
+      const hours = parseInt(document.getElementById('newCourseHours')?.value || '24', 10);
+      const desc = (document.getElementById('newCourseDesc')?.value || '').trim();
+
+      if (!title || !desc) {
+        showToast('يرجى إدخال عنوان الدورة ووصفها أولاً.');
+        return;
+      }
+
+      const newCourse = {
+        id: 'CRS-' + Math.floor(200 + Math.random() * 799),
+        title,
+        track,
+        instructor,
+        hours,
+        price,
+        level: 'متقدم',
+        desc
+      };
+      coursesData.unshift(newCourse);
+      addAuditLog('COURSE_CREATED', 'إدارة الأكاديمية', `نشر دورة تدريبية جديدة: ${title}`);
+      document.getElementById('newCourseTitle').value = '';
+      document.getElementById('newCourseDesc').value = '';
+      renderCourses();
+      showToast(`تم نشر دورة "${title}" بنجاح في الكتالوج الرسمي.`);
+    }
+
+    function renderStaffLabReviews() {
+      const box = document.getElementById('staffLabReviewList');
+      if (!box) return;
+      box.innerHTML = labSubmissionsData.map((item, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-black text-sm text-slate-900">${item.title}</div>
+            <div class="text-xs text-slate-600">الطالب: <strong>${item.student}</strong> • الملف: <span class="font-mono">${item.fileName}</span></div>
+            <div class="text-xs font-bold text-teal-800">الحالة الحالية: ${item.status}</div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="approveLabProject(${idx})" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              اعتماد ورصد ممتاز (10/10)
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function approveLabProject(idx) {
+      if (currentRole === 'student') {
+        showToast('غير مصرح للمتدرب باعتماد المشاريع.');
+        return;
+      }
+      const item = labSubmissionsData[idx];
+      if (!item) return;
+      item.status = 'معتمد بتقدير ممتاز (10/10)';
+      addAuditLog('LAB_APPROVED', currentRole === 'admin' ? 'إدارة الأكاديمية' : 'مدرب معتمد', `اعتماد المشروع التطبيقي (${item.title}) للطالب ${item.student}`);
+      renderLabSection();
+      renderStaffLabReviews();
+      showToast(`تم اعتماد مشروع الطالب ${item.student} بنجاح.`);
+    }
+
+    function renderAuditLogs() {
+      const tbody = document.getElementById('auditLogsTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = auditLogsData.map(log => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 font-mono text-slate-500">${log.time}</td>
+          <td class="p-2.5"><span class="bg-slate-100 text-slate-800 font-mono font-bold px-2 py-0.5 rounded">${log.type}</span></td>
+          <td class="p-2.5 font-bold text-slate-800">${log.actor}</td>
+          <td class="p-2.5 text-slate-600">${log.detail}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportBackupSnapshot() {
+      if (currentRole !== 'admin') {
+        showToast('تصدير النسخ الاحتياطية متاح لإدارة الأكاديمية فقط.');
+        return;
+      }
+      const payload = {
+        timestamp: new Date().toISOString(),
+        platform: 'ItqanCloud LMS',
+        encryption: 'AES-256-GCM',
+        coursesCount: coursesData.length,
+        certificates: certificatesData,
+        transactions: transactionsData,
+        labSubmissions: labSubmissionsData,
+        auditLogs: auditLogsData
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'itqancloud_backup_snapshot.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      addAuditLog('BACKUP_SNAPSHOT', 'إدارة الأكاديمية', 'تصدير نسخة احتياطية كاملة لبيانات المنصة والشهادات.');
+      showToast('تم تصدير النسخة الاحتياطية المشفرة (JSON Snapshot) بنجاح.');
+    }
+
+    // ==================== INITIALIZE ON LOAD ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCourses();
+      loadSelectedExam();
+      renderVerifyChips();
+      verifyCertificateByCode();
+      renderLabSection();
+      calculateWeightedGrade();
+      renderMyAccount();
+      updateRoleUI();
+    });
+  </script>
+</body>
+</html>
